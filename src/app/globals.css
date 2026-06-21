@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper + ink base (light) */
+  --background: #F7F5F1;
+  --background-elevated: #FFFFFF;
+  --foreground: #14181A;
+  --muted: #6B7478;
+  --border: #E3DFD6;
+
+  /* Brand */
+  --accent-flare: #FF6B35;   /* the verdict — winning activity only */
+  --accent-signal: #2BAE76;  /* good scores */
+  --accent-signal-soft: #DCF1E6;
+  --accent-cool: #4F6FE0;    /* charts / secondary data */
+  --accent-warn: #E0A02B;
+  --accent-danger: #D14F4F;
+
+  --ring-track: #E3DFD6;
+
+  --font-display: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0B0F12;
+  --background-elevated: #12171A;
+  --foreground: #F2F0EA;
+  --muted: #8B9498;
+  --border: #232A2E;
+
+  --accent-flare: #FF7A47;
+  --accent-signal: #3DDC97;
+  --accent-signal-soft: #163126;
+  --accent-cool: #5B7CFA;
+  --accent-warn: #F0B73D;
+  --accent-danger: #E66767;
+
+  --ring-track: #1C2226;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent-flare: var(--accent-flare);
+  --color-accent-signal: var(--accent-signal);
+  --color-accent-signal-soft: var(--accent-signal-soft);
+  --color-accent-cool: var(--accent-cool);
+  --color-accent-warn: var(--accent-warn);
+  --color-accent-danger: var(--accent-danger);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* All numeric data (scores, temps, times, percentages) renders in mono.
+   This is the typographic signature: mono = measurement, sans = sentence. */
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.glass {
+  background: color-mix(in srgb, var(--background-elevated) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+::selection {
+  background: var(--accent-flare);
+  color: white;
+}
